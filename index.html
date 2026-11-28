@@ -1,142 +1,336 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<meta content="#090e1b" name="theme-color"/>
-<meta content="Max Bakelar's engineering ePortfolio: projects, technical skills, reflections, and experience." name="description"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="theme-color" content="#f6f3ec"/>
+<meta name="description" content="Max Bakelar's engineering ePortfolio: projects, skills, reflections, and a bit about who I am outside the lab."/>
 <title>Max Bakelar | Engineering ePortfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Caveat:wght@500&display=swap" rel="stylesheet">
 <style>
-    :root { color-scheme: dark; --bg:#090e1b; --surface:#111b2d; --surface2:#17243a; --line:#2a3952; --text:#edf3ff; --muted:#a9b8d1; --accent:#69c5ff; --mint:#77e2c8; --max:1100px; }
-    * { box-sizing: border-box; }
-    html { scroll-behavior:smooth; scroll-padding-top:90px; }
-    body { margin:0; background:var(--bg); color:var(--text); font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif; }
-    a { color:inherit; } a:focus-visible,button:focus-visible { outline:3px solid var(--mint); outline-offset:4px; }
-    .skip { position:absolute; top:-100px; left:15px; background:white; color:#111; padding:10px; z-index:100; }
-    .skip:focus { top:12px; }
-    .wrap { width:min(calc(100% - 40px),var(--max)); margin:auto; }
-    .topbar { position:sticky; top:0; z-index:10; backdrop-filter:blur(14px); background:rgba(9,14,27,.88); border-bottom:1px solid rgba(169,184,209,.15); }
-    .nav { display:flex; align-items:center; justify-content:space-between; gap:20px; min-height:73px; }
-    .brand { font-weight:800; letter-spacing:-.04em; font-size:1.18rem; text-decoration:none; white-space:nowrap; }
-    .brand span { color:var(--accent); }
-    .navlinks { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:6px 17px; }
-    .navlinks a { color:var(--muted); text-decoration:none; font-size:.87rem; font-weight:600; }
-    .navlinks a:hover { color:var(--text); }
-    .hero { position:relative; overflow:hidden; padding:105px 0 100px; border-bottom:1px solid var(--line); }
-    .hero:before { content:""; position:absolute; width:570px; height:570px; right:-160px; top:-160px; pointer-events:none; background:radial-gradient(circle,rgba(41,121,193,.22),transparent 65%); }
-    .eyebrow { color:var(--mint); text-transform:uppercase; font-size:.76rem; letter-spacing:.2em; font-weight:800; }
-    h1,h2,h3,p { margin-top:0; } h1 { font-size:clamp(3.1rem,7vw,6.1rem); line-height:1.03; letter-spacing:-.065em; max-width:900px; margin:22px 0; }
-    h1 .gradient { background:linear-gradient(100deg,var(--accent),var(--mint)); color:transparent; background-clip:text; -webkit-background-clip:text; }
-    .hero p { color:var(--muted); font-size:clamp(1.04rem,2vw,1.25rem); max-width:670px; }
-    .actions { display:flex; flex-wrap:wrap; gap:13px; margin-top:30px; }
-    .btn { display:inline-flex; gap:8px; align-items:center; justify-content:center; text-decoration:none; font-weight:750; border-radius:10px; padding:12px 20px; border:1px solid var(--line); transition:transform .2s,background .2s; }
-    .btn:hover { transform:translateY(-2px); } .btn.primary { background:var(--accent); border-color:var(--accent); color:#081426; }
-    .btn.secondary { background:var(--surface); color:var(--text); }
-    section.content { padding:78px 0; border-bottom:1px solid var(--line); }
-    .section-heading { margin-bottom:24px; } .section-heading h2 { margin:7px 0 0; font-size:clamp(1.85rem,4vw,2.7rem); letter-spacing:-.045em; line-height:1.2; }
-    .intro { color:var(--muted); max-width:800px; font-size:1.07rem; }
-    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:19px; }
-    .card { padding:27px; background:linear-gradient(155deg,var(--surface),#0f1727); border:1px solid var(--line); border-radius:17px; }
-    .card h3 { font-size:1.2rem; line-height:1.3; margin:8px 0 10px; }
-    .card p { color:var(--muted); margin-bottom:0; }
-    .card .kicker { color:var(--mint); text-transform:uppercase; font-size:.74rem; letter-spacing:.1em; font-weight:800; }
-    .card a { color:var(--accent); text-underline-offset:4px; }
-    .chips { display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; }
-    .chip { background:var(--surface2); border:1px solid var(--line); border-radius:999px; padding:7px 14px; font-size:.9rem; color:#d9e8ff; }
-    .split { display:grid; grid-template-columns:1.3fr .7fr; gap:26px; align-items:start; }
-    .mini { padding:21px; border:1px solid var(--line); border-radius:15px; background:var(--surface); }
-    .mini strong { display:block; margin-bottom:8px; }
-    .mini p { color:var(--muted); margin:0; }
-    .note { font-size:.88rem; color:var(--muted); margin-top:15px; }
-    footer { padding:28px 0 35px; color:var(--muted); font-size:.85rem; }
-    footer .wrap { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
-    @media(max-width:760px) { .nav { align-items:flex-start; padding:17px 0; flex-direction:column; gap:12px; } .navlinks { justify-content:flex-start; gap:7px 15px; } .hero { padding:75px 0; } section.content { padding:57px 0; } .grid,.split { grid-template-columns:1fr; } .card { padding:22px; } }
-    @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .btn { transition:none; } }
-  
-.visual-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.visual{margin:0;padding:20px;border:1px solid var(--line);background:var(--surface);border-radius:15px}.visual svg{width:100%;height:auto;display:block}.visual figcaption{color:var(--muted);font-size:.9rem;margin-top:12px}.career-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.career-grid .card{padding:20px}.longform p{max-width:850px;color:var(--muted)}@media(max-width:760px){.visual-grid,.career-grid{grid-template-columns:1fr}}
+  :root{--bg:#f6f3ec;--paper:#fffdf8;--ink:#1b1f24;--muted:#5a6068;--line:#e3ddcf;--navy:#003057;--gold:#b3a369;--gold-soft:#efe8d2;--max:1080px}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:80px}
+  body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  a{color:var(--navy);text-underline-offset:3px}
+  a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  img{max-width:100%;display:block}
+  h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.15;margin:0 0 .5em;color:var(--navy)}
+  p{margin:0 0 1em}
+  .skip{position:absolute;left:12px;top:-60px;background:#fff;padding:8px 12px;z-index:50}.skip:focus{top:12px}
+  .wrap{width:min(calc(100% - 40px),var(--max));margin:auto}
+
+  /* Nav */
+  .topbar{position:sticky;top:0;z-index:20;background:rgba(246,243,236,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:64px}
+  .brand{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:1.2rem;text-decoration:none;color:var(--navy)}
+  .navlinks{display:flex;flex-wrap:wrap;gap:4px 18px}
+  .navlinks a{text-decoration:none;color:var(--muted);font-size:.92rem;font-weight:600}
+  .navlinks a:hover{color:var(--navy)}
+
+  /* Hero */
+  .hero{padding:72px 0 64px}
+  .hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:center}
+  .label{font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7a6a35}
+  .hero h1{font-size:clamp(2.8rem,6vw,4.6rem);margin:12px 0 18px}
+  .hero p.lead{font-size:1.18rem;color:var(--muted);max-width:600px}
+  .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .btn{display:inline-block;padding:11px 20px;border-radius:8px;font-weight:700;text-decoration:none;border:2px solid var(--navy)}
+  .btn.primary{background:var(--navy);color:#fff}
+  .btn.ghost{color:var(--navy)}
+  .btn:hover{opacity:.88}
+
+  /* Polaroid photos */
+  .polaroid{background:#fff;padding:12px 12px 8px;box-shadow:0 10px 30px rgba(27,31,36,.14);border-radius:3px;margin:0}
+  .polaroid img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px;background:#ddd}
+  .polaroid figcaption{font-family:Caveat,cursive;font-size:1.35rem;color:#3a3f45;text-align:center;padding-top:6px;line-height:1.3}
+  .tilt-r{transform:rotate(2deg)}.tilt-l{transform:rotate(-1.6deg)}
+
+  /* Missing-photo placeholder (shows only until you upload the file) */
+  .photo-slot{position:relative}
+  .photo-slot.missing img{display:none}
+  .photo-slot.missing::before{content:attr(data-need);display:flex;align-items:center;justify-content:center;text-align:center;aspect-ratio:4/5;padding:20px;border:2px dashed #c9a227;background:#fff8dc;color:#6b5200;font:600 .95rem/1.4 system-ui,sans-serif;border-radius:4px}
+  .wide.photo-slot.missing::before{aspect-ratio:4/3}
+
+  /* To-do text you still need to write (delete the span when done) */
+  .todo{background:#fff3b0;border-bottom:2px solid #e0b500;padding:1px 4px;color:#5c4600;font-style:italic}
+
+  /* Sections */
+  section.content{padding:72px 0;border-top:1px solid var(--line)}
+  section.alt{background:var(--paper)}
+  .section-title{margin-bottom:28px}
+  .section-title h2{font-size:clamp(2rem,4vw,2.6rem)}
+  .section-title p{color:var(--muted);max-width:720px;margin:0}
+  .prose p{max-width:740px}
+  .split{display:grid;grid-template-columns:1.4fr .6fr;gap:44px;align-items:start}
+
+  .facts{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:22px 24px}
+  section.alt .facts{background:var(--bg)}
+  .facts h3{font-size:1.15rem}
+  .facts ul{list-style:none;padding:0;margin:0}
+  .facts li{padding:9px 0;border-top:1px dashed var(--line);font-size:.96rem}
+  .facts li:first-child{border-top:0}
+  .facts strong{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:#7a6a35}
+
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+  .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:24px;overflow:hidden}
+  section.alt .card{background:var(--bg)}
+  .card h3{font-size:1.25rem}
+  .card p{color:var(--muted)}
+  .card p:last-child{margin-bottom:0}
+  .card .tag{font-size:.75rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#7a6a35;margin-bottom:6px}
+  .card.photo{padding:0}
+  .card.photo .body{padding:22px 24px 24px}
+  .card.photo img{width:100%;aspect-ratio:4/3;object-fit:cover}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .pill{font-size:.82rem;background:var(--gold-soft);color:#5a4c1e;border-radius:999px;padding:4px 11px}
+
+  .roadmap{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:30px;border-top:3px solid var(--gold)}
+  .roadmap div{padding:18px 18px 0 0}
+  .roadmap h3{font-size:1.1rem;margin-bottom:4px}
+  .roadmap p{color:var(--muted);font-size:.95rem}
+
+  .life{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:10px}
+  .life .polaroid img{aspect-ratio:1/1}
+  .life .photo-slot.missing::before{aspect-ratio:1/1}
+  .life p{font-size:.96rem;color:var(--muted);margin-top:16px}
+
+  .contact-box{background:var(--navy);color:#fff;border-radius:14px;padding:40px}
+  .contact-box h2{color:#fff;font-size:clamp(2rem,4vw,2.6rem)}
+  .contact-box p{color:#d5deea;max-width:640px}
+  .contact-box a{color:#fff;font-weight:700}
+  .contact-links{display:flex;flex-wrap:wrap;gap:12px 26px;margin-top:18px}
+  .signoff{font-family:Caveat,cursive;font-size:1.8rem;color:var(--gold);margin-top:18px}
+
+  footer{padding:30px 0 40px;color:var(--muted);font-size:.88rem}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+
+  /* Placeholders are hidden from visitors. Add ?edit to the URL (e.g. maxbakelar.github.io/?edit) to see what's left to fill in. */
+  html:not(.edit) .todo,html:not(.edit) .photo-slot.missing,html:not(.edit) .facts li:has(.todo){display:none}
+  html:not(.edit) .hero .wrap:has(.photo-slot.missing){grid-template-columns:1fr}
+  html:not(.edit) .life>div:has(.photo-slot.missing){display:none}
+  @media(max-width:820px){
+    .hero .wrap,.split{grid-template-columns:1fr}
+    .hero-photo{max-width:320px;margin:0 auto}
+    .grid,.grid3,.life,.roadmap{grid-template-columns:1fr}
+    .nav{flex-direction:column;align-items:flex-start;padding:12px 0}
+    section.content{padding:54px 0}
+  }
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+
 <header class="topbar">
-<nav aria-label="Main navigation" class="wrap nav">
-<a class="brand" href="#home">MAX<span>.</span>BAKELAR</a>
-<div class="navlinks">
-<a href="#about">About</a><a href="#goals">Career Goals</a><a href="#projects">Projects</a><a href="#skills">Skills</a>
-<a href="#reflections">Reflections</a><a href="#resume">Résumé</a><a href="#contact">Contact</a>
-<a href="#visuals">Visuals</a></div>
-</nav>
+  <nav class="wrap nav" aria-label="Main navigation">
+    <a class="brand" href="#home">Max Bakelar</a>
+    <div class="navlinks">
+      <a href="#about">About</a><a href="#goals">Goals</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#life" id="lifelink">Outside the Lab</a><a href="#reflections">Reflections</a><a href="#resume">Résumé</a><a href="#contact">Contact</a>
+    </div>
+  </nav>
 </header>
+
 <main id="main">
-<div class="hero" id="home">
-<div class="wrap">
-<div class="eyebrow">Computer Engineering · Georgia Tech</div>
-<h1>Hi, I'm Max.<br/><span class="gradient">I build, learn, and explore.</span></h1>
-<p>I'm a Computer Engineering student interested in artificial intelligence, cybersecurity, and creating useful and ethical technology. This portfolio documents the projects, skills, and lessons shaping my journey.</p>
-<div class="actions"><a class="btn primary" href="#projects">Explore my projects →</a><a class="btn secondary" href="#contact">Get in touch</a></div>
-</div>
-</div>
-<section aria-labelledby="about-title" class="content" id="about">
-<div class="wrap split">
-<div>
-<div class="section-heading"><div class="eyebrow">01 / Introduction</div><h2 id="about-title">About me</h2></div>
 
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <div class="wrap">
+    <div>
+      <div class="label">Computer Engineering · Georgia Tech · Class of 2030</div>
+      <h1>Hi, I'm Max.</h1>
+      <p class="lead">I'm a Computer Engineering student interested in artificial intelligence, cybersecurity, and creating useful and ethical technology. This portfolio documents the projects, skills, and lessons shaping my journey.</p>
+      <div class="actions">
+        <a class="btn primary" href="#projects">See my projects</a>
+        <a class="btn ghost" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <!-- PHOTO OF YOU: upload a photo named max-portrait.jpg into the images folder -->
+    <figure class="polaroid tilt-r hero-photo photo-slot" data-need="Add a photo of yourself → images/max-portrait.jpg">
+      <img src="images/max-portrait.jpg" alt="Max Bakelar" onerror="this.parentElement.classList.add('missing')">
+      <figcaption><span class="todo">Caption, e.g. "first week at Georgia Tech"</span></figcaption>
+    </figure>
+  </div>
+</section>
 
-<p class="intro">My interest in Computer Engineering began when I built my first computer. I was fascinated by how individual components worked together to create a functioning system, and that experience sparked my curiosity about both hardware and software. What began as a single project quickly developed into a broader passion for technology. I started experimenting with Raspberry Pi computers, programming in Unreal Engine, and exploring different programming languages to better understand how computers operate.</p><p class="intro">Since then, I've gained hands-on experience working in IT help desk support, where I've developed practical troubleshooting, networking, and problem-solving skills. At age 14, I earned my CompTIA Network+ certification, reflecting my early commitment to learning about computer networks and information technology. Over the years, I've also gained programming experience in C++, C, Python, Java, JavaScript, and HTML.</p><p class="intro">Today, I'm pursuing Computer Engineering at the Georgia Institute of Technology, where I hope to deepen my understanding of computer systems, artificial intelligence, and cybersecurity. I particularly enjoy projects that challenge me to combine different technical disciplines and apply classroom knowledge to real-world problems. Building, testing, and troubleshooting help me learn how the individual parts of a system work together. This portfolio documents that process as I develop my engineering abilities and explore career opportunities.</p></div>
-<aside class="mini"><strong>Currently exploring</strong><p>Hardware and software integration · Cybersecurity · AI · Embedded systems · Digital design</p></aside>
-</div>
+<!-- ============ ABOUT ============ -->
+<section class="content alt" id="about" aria-labelledby="about-title">
+  <div class="wrap split">
+    <div class="prose">
+      <div class="section-title"><h2 id="about-title">About me</h2></div>
+      <p>My interest in Computer Engineering began when I built my first computer. I was fascinated by how individual components worked together to create a functioning system, and that experience sparked my curiosity about both hardware and software. What began as a single project quickly developed into a broader passion for technology. I started experimenting with Raspberry Pi computers, programming in Unreal Engine, and exploring different programming languages to better understand how computers operate.</p>
+      <p>Since then, I've gained hands-on experience working in IT help desk support, where I've developed practical troubleshooting, networking, and problem-solving skills. At age 14, I earned my CompTIA Network+ certification, reflecting my early commitment to learning about computer networks and information technology. Over the years, I've also gained programming experience in C++, C, Python, Java, JavaScript, and HTML.</p>
+      <p>Today, I'm pursuing Computer Engineering at the Georgia Institute of Technology, where I hope to deepen my understanding of computer systems, artificial intelligence, and cybersecurity. I particularly enjoy projects that challenge me to combine different technical disciplines and apply classroom knowledge to real-world problems. Building, testing, and troubleshooting help me learn how the individual parts of a system work together. This portfolio documents that process as I develop my engineering abilities and explore career opportunities.</p>
+    </div>
+    <aside class="facts" aria-label="Quick facts">
+      <h3>A few quick facts</h3>
+      <ul>
+        <li><strong>Hometown</strong>North Bethesda, Maryland</li>
+        <li><strong>Languages</strong>English, Azerbaijani, Russian, German, Spanish (and some Latin)</li>
+        <li><strong>Off the keyboard</strong>Rugby, chess (12+ years of tournaments), and writing</li>
+        <li><strong>Currently exploring</strong>Hardware/software integration, cybersecurity, AI, embedded systems</li>
+        <li><strong>Fun fact</strong><span class="todo">Something only you would say, e.g. a favorite food, a weird hobby, a goal</span></li>
+      </ul>
+    </aside>
+  </div>
 </section>
-<section aria-labelledby="goals-title" class="content longform" id="goals"><div class="wrap"><div class="section-heading"><div class="eyebrow">02 / Direction</div><h2 id="goals-title">Career Goals &amp; ECE Roadmap</h2></div><p>My primary career goal is to become a cybersecurity engineer, specializing in penetration testing and the growing role of artificial intelligence in cybersecurity. I'm particularly interested in understanding how vulnerabilities emerge within complex computer systems, how security professionals identify and address them, and how AI can strengthen defenses while also introducing new security challenges.</p><p>In addition to pursuing a technical career, I aspire to become an entrepreneur. I hope to combine engineering knowledge with business experience to develop useful technology or eventually establish a company in the technology and cybersecurity industries. This ambition means I need to develop communication and leadership skills alongside technical expertise.</p><p>To achieve these goals, I plan to take advantage of Georgia Tech's Computing Hardware and Emerging Architectures (CHEA) and Cybersecurity threads. I also intend to incorporate Computer Science and business electives to strengthen my programming abilities and entrepreneurial knowledge. Outside the classroom, I plan to pursue internships or technical employment every summer and participate in Vertically Integrated Projects (VIPs) and undergraduate research during the school year.</p><p>I expect this roadmap to evolve as I gain experience. Coursework is important for building a foundation, but internships, collaborative projects, and research will challenge me to put what I learn into practice. By graduation, I hope to have a portfolio that demonstrates not only what I have studied, but also how I have applied those skills to unfamiliar problems and contributed to real teams.</p><div class="career-grid"><div class="card"><h3>Learn</h3><p>CHEA and Cybersecurity threads, Computer Science electives, and business courses.</p></div><div class="card"><h3>Practice</h3><p>Summer internships or work, VIP teams, independent projects, and undergraduate research.</p></div><div class="card"><h3>Grow</h3><p>Cybersecurity engineering, penetration testing, AI security, and entrepreneurship.</p></div></div></div></section><section aria-labelledby="projects-title" class="content" id="projects">
-<div class="wrap">
-<div class="section-heading"><div class="eyebrow">03 / Selected work</div><h2 id="projects-title">Projects</h2></div>
-<p class="intro">This collection highlights what I am learning through personal technical exploration and Georgia Tech coursework. My ECE Discovery Project has its own page, which I will update with its final demonstration and results before the Discovery Project Showcase.</p>
-<div class="grid">
-<article class="card"><div class="kicker">Course project · ECE</div><h3>Engineering Discovery Project</h3><p>Exploring a connection between Python, AI services, and Arduino-based hardware. I am documenting circuit construction, programming, testing, and the final demonstration on the dedicated project page.</p><div class="chips"><span class="chip">Arduino</span><span class="chip">Python</span><span class="chip">Prototyping</span></div>
-<a class="btn secondary" href="discovery-project.html" style="margin-top: 20px;">
-  View Full Project →
-</a>
-</article>
-<article class="card"><div class="kicker">Coursework · Digital design</div><h3>Digital Logic &amp; Circuits</h3><p>In digital design coursework, I have explored Boolean logic, gates, logic simplification, and the process of translating a desired function into a circuit. Learning these foundations helps me connect abstract computational rules to real hardware.</p><div class="chips"><span class="chip">Logic gates</span><span class="chip">Circuit design</span></div></article>
-<article class="card"><div class="kicker">Coursework · Programming</div><h3>Java &amp; Object-Oriented Programming</h3><p>Java coursework has given me practice with classes, inheritance, interfaces, polymorphism, and organizing code into reusable components. These concepts help me write programs that can grow beyond a single short assignment.</p><div class="chips"><span class="chip">Java</span><span class="chip">OOP</span></div></article>
-<article class="card"><div class="kicker">Personal project · Hardware</div><h3>Building My First Computer</h3><p>Building my own computer first sparked my interest in how hardware components work together. Selecting and assembling parts gave me practical experience thinking about the relationships between a processor, memory, storage, power delivery, and other components. It also encouraged me to move beyond using technology toward understanding and creating it. That experience eventually led me to explore Raspberry Pi computers, coding, and a wider range of engineering topics.</p><div class="chips"><span class="chip">PC hardware</span><span class="chip">Systems</span><span class="chip">Troubleshooting</span></div></article></div>
-</div>
+
+<!-- ============ GOALS ============ -->
+<section class="content" id="goals" aria-labelledby="goals-title">
+  <div class="wrap prose">
+    <div class="section-title"><h2 id="goals-title">Career goals &amp; ECE roadmap</h2></div>
+    <p>My primary career goal is to become a cybersecurity engineer, specializing in penetration testing and the growing role of artificial intelligence in cybersecurity. I'm particularly interested in understanding how vulnerabilities emerge within complex computer systems, how security professionals identify and address them, and how AI can strengthen defenses while also introducing new security challenges.</p>
+    <p>In addition to pursuing a technical career, I aspire to become an entrepreneur. I hope to combine engineering knowledge with business experience to develop useful technology or eventually establish a company in the technology and cybersecurity industries. This ambition means I need to develop communication and leadership skills alongside technical expertise.</p>
+    <p>To achieve these goals, I plan to take advantage of Georgia Tech's Computing Hardware and Emerging Architectures (CHEA) and Cybersecurity threads. I also intend to incorporate Computer Science and business electives to strengthen my programming abilities and entrepreneurial knowledge. Outside the classroom, I plan to pursue internships or technical employment every summer and participate in Vertically Integrated Projects (VIPs) and undergraduate research during the school year.</p>
+    <p>I expect this roadmap to evolve as I gain experience. Coursework is important for building a foundation, but internships, collaborative projects, and research will challenge me to put what I learn into practice. By graduation, I hope to have a portfolio that demonstrates not only what I have studied, but also how I have applied those skills to unfamiliar problems and contributed to real teams.</p>
+    <div class="roadmap">
+      <div><h3>Learn</h3><p>CHEA and Cybersecurity threads, Computer Science electives, and business courses.</p></div>
+      <div><h3>Practice</h3><p>Summer internships or work, VIP teams, independent projects, and undergraduate research.</p></div>
+      <div><h3>Grow</h3><p>Cybersecurity engineering, penetration testing, AI security, and entrepreneurship.</p></div>
+    </div>
+  </div>
 </section>
-<section aria-labelledby="skills-title" class="content" id="skills">
-<div class="wrap">
-<div class="section-heading"><div class="eyebrow">04 / Toolkit</div><h2 id="skills-title">Skills &amp; interests</h2></div>
-<div class="grid">
-<div class="card"><h3>Programming</h3><p>C++, C, Python, Java, JavaScript, and HTML, including experience with object-oriented programming and debugging.</p></div>
-<div class="card"><h3>Hardware &amp; engineering</h3><p>PC assembly, Raspberry Pi experimentation, Arduino prototyping, introductory circuits, and digital logic.</p></div>
-<div class="card"><h3>Technical interests</h3><p>Penetration testing, network security, AI in cybersecurity, embedded systems, and computer architecture.</p></div>
-<div class="card"><h3>How I work</h3><p>IT help desk troubleshooting, communicating technical issues, testing assumptions, isolating faults, and learning from feedback.</p></div>
-</div>
-</div>
+
+<!-- ============ PROJECTS ============ -->
+<section class="content alt" id="projects" aria-labelledby="projects-title">
+  <div class="wrap">
+    <div class="section-title">
+      <h2 id="projects-title">Projects</h2>
+      <p>What I'm learning through personal projects and Georgia Tech coursework. My ECE Discovery Project has its own page, which I'll update with the final demo and results before the Discovery Project Showcase.</p>
+    </div>
+    <div class="grid">
+      <article class="card photo">
+        <img src="images/arduino-project.jpg" alt="My Arduino Uno wired to a breadboard with LEDs and jumper wires on my dorm desk" loading="lazy">
+        <div class="body">
+          <div class="tag">Course project · ECE 1100</div>
+          <h3>Engineering Discovery Project</h3>
+          <p>Exploring a connection between Python, AI services, and Arduino-based hardware. I am documenting circuit construction, programming, testing, and the final demonstration on the dedicated project page.</p>
+          <div class="pills"><span class="pill">Arduino</span><span class="pill">Python</span><span class="pill">Prototyping</span></div>
+          <p style="margin-top:16px"><a class="btn ghost" href="discovery-project.html">View full project →</a></p>
+        </div>
+      </article>
+      <article class="card photo">
+        <img src="images/pc-build.jpg" alt="Inside my first PC build: an MSI graphics card and AMD processor in a white case" loading="lazy">
+        <div class="body">
+          <div class="tag">Personal project · Hardware</div>
+          <h3>Building my first computer</h3>
+          <p>Building my own computer first sparked my interest in how hardware components work together. Selecting and assembling parts gave me practical experience thinking about the relationships between a processor, memory, storage, power delivery, and other components. It also encouraged me to move beyond using technology toward understanding and creating it.</p>
+          <p><span class="todo">Add one real memory from the build: what went wrong, what you were most nervous about, or the moment it first powered on.</span></p>
+          <div class="pills"><span class="pill">PC hardware</span><span class="pill">Systems</span><span class="pill">Troubleshooting</span></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="tag">Coursework · Digital design</div>
+        <h3>Digital logic &amp; circuits</h3>
+        <p>In digital design coursework, I have explored Boolean logic, gates, logic simplification, and the process of translating a desired function into a circuit. Learning these foundations helps me connect abstract computational rules to real hardware.</p>
+        <div class="pills"><span class="pill">Logic gates</span><span class="pill">Circuit design</span></div>
+      </article>
+      <article class="card">
+        <div class="tag">Coursework · Programming</div>
+        <h3>Java &amp; object-oriented programming</h3>
+        <p>Java coursework has given me practice with classes, inheritance, interfaces, polymorphism, and organizing code into reusable components. These concepts help me write programs that can grow beyond a single short assignment.</p>
+        <div class="pills"><span class="pill">Java</span><span class="pill">OOP</span></div>
+      </article>
+    </div>
+  </div>
 </section>
-<section aria-labelledby="reflections-title" class="content" id="reflections">
-<div class="wrap">
-<div class="section-heading"><div class="eyebrow">05 / Learning in progress</div><h2 id="reflections-title">Reflections</h2></div>
-<div class="grid">
-<article class="card"><div class="kicker">Engineering process</div><h3>Experience beyond grades</h3><p>One of the most important lessons I have learned is that grades are not the only measure of success in school. Grades can show how well I understand a subject in an academic setting, but real experience often teaches lessons that a test cannot. Working on technical problems, making mistakes, and communicating with other people are all essential parts of preparing for a career. This realization motivates me to look for internships, research opportunities, and projects while continuing to take my courses seriously.</p></article>
-<article class="card"><div class="kicker">Academic growth</div><h3>Connecting knowledge to practice</h3><p>Through both coursework and hands-on work, I have learned that understanding an idea is different from applying it. When a prototype or program fails, I need to isolate the issue, challenge my assumptions, and test one change at a time. The same method is valuable when troubleshooting technology in a help desk role. I want to continue strengthening that deliberate problem-solving process through computer engineering projects and professional experience.</p></article>
-<article class="card"><div class="kicker">My next steps</div><h3>Learning with purpose</h3><p>As I continue at Georgia Tech, I want to use my time intentionally. I plan to learn from faculty and peers, contribute to projects outside ordinary assignments, and keep a record of what worked and what I would do differently. This portfolio will help me reflect on progress over time and make more informed decisions about the skills and experiences to pursue.</p></article></div>
-</div>
+
+<!-- ============ SKILLS ============ -->
+<section class="content" id="skills" aria-labelledby="skills-title">
+  <div class="wrap">
+    <div class="section-title"><h2 id="skills-title">Skills &amp; interests</h2></div>
+    <div class="grid">
+      <div class="card"><h3>Programming</h3><p>C++, C, Python, Java, JavaScript, and HTML, including experience with object-oriented programming and debugging.</p></div>
+      <div class="card"><h3>Hardware &amp; engineering</h3><p>PC assembly, Raspberry Pi experimentation, Arduino prototyping, introductory circuits, and digital logic.</p></div>
+      <div class="card"><h3>Technical interests</h3><p>Penetration testing, network security, AI in cybersecurity, embedded systems, and computer architecture.</p></div>
+      <div class="card"><h3>How I work</h3><p>IT help desk troubleshooting, communicating technical issues, testing assumptions, isolating faults, and learning from feedback.</p></div>
+    </div>
+  </div>
 </section>
-<section aria-labelledby="resume-title" class="content" id="resume">
-<div class="wrap split">
-<div><div class="section-heading"><div class="eyebrow">06 / Experience</div><h2 id="resume-title">Résumé</h2></div><p class="intro">My résumé summarizes my education, experience, projects, certifications, and technical skills. Open the PDF to view or download it.</p>
-<a class="btn secondary" href="resume.pdf" rel="noopener noreferrer" target="_blank">View / Download Résumé →</a>
-</div>
-</div></section>
-<section aria-labelledby="contact-title" class="content" id="contact">
-<div class="wrap">
-<div class="section-heading"><div class="eyebrow">07 / Connect</div><h2 id="contact-title">Let's connect.</h2></div>
-<p class="intro">Interested in a project, collaboration, or conversation about engineering? You can connect with me here.</p>
-<p class="note"><a href="https://www.linkedin.com/in/max-bakelar-92a217407/" rel="noopener noreferrer" target="_blank">LinkedIn</a> · <a href="mailto:maxbakelar@gmail.com">maxbakelar@gmail.com</a> · <a href="https://github.com/maxbakelar" rel="noopener noreferrer" target="_blank">GitHub</a></p>
-</div>
-</section><section aria-labelledby="visuals-title" class="content" id="visuals"><div class="wrap"><div class="section-heading"><div class="eyebrow">08 / Visual learning</div><h2 id="visuals-title">Engineering visuals</h2></div><p class="intro">These diagrams illustrate concepts and goals described in my portfolio; they are conceptual illustrations rather than photographs of completed work. I also plan to share photographs from my own projects.</p><div class="visual-grid"><figure class="visual"><svg aria-label="PC components" role="img" viewBox="0 0 540 210" xmlns="http://www.w3.org/2000/svg"><rect fill="#0b1426" height="210" rx="12" width="540"></rect><rect fill="#173d5e" height="75" rx="12" stroke="#69c5ff" stroke-width="3" width="188" x="176" y="68"></rect><text fill="white" font-size="21" text-anchor="middle" x="270" y="112">Motherboard</text><g stroke="#77e2c8" stroke-width="3"><path d="M176 86H108M364 86H432M176 128H108M364 128H432"></path></g><rect fill="#20344d" height="43" rx="9" stroke="#2a3952" width="108" x="30" y="66"></rect><text fill="#edf3ff" font-size="16" x="42" y="93">CPU</text><rect fill="#20344d" height="43" rx="9" stroke="#2a3952" width="108" x="432" y="66"></rect><text fill="#edf3ff" font-size="16" x="444" y="93">RAM</text><rect fill="#20344d" height="43" rx="9" stroke="#2a3952" width="108" x="30" y="108"></rect><text fill="#edf3ff" font-size="16" x="42" y="135">SSD</text><rect fill="#20344d" height="43" rx="9" stroke="#2a3952" width="108" x="432" y="108"></rect><text fill="#edf3ff" font-size="16" x="444" y="135">Power</text></svg><figcaption>Conceptual diagram of the main components in a computer, related to the build that inspired my interest in engineering.</figcaption></figure><figure class="visual"><svg aria-label="Networking" role="img" viewBox="0 0 540 210" xmlns="http://www.w3.org/2000/svg"><rect fill="#0b1426" height="210" rx="12" width="540"></rect><path d="M130 103H208M330 103H408" stroke="#77e2c8" stroke-width="5"></path><rect fill="#20344d" height="43" rx="9" stroke="#2a3952" width="110" x="20" y="84"></rect><text fill="#edf3ff" font-size="16" x="32" y="111">Computer</text><rect fill="#20344d" height="43" rx="9" stroke="#2a3952" width="110" x="208" y="84"></rect><text fill="#edf3ff" font-size="16" x="220" y="111">Router</text><rect fill="#20344d" height="43" rx="9" stroke="#2a3952" width="110" x="408" y="84"></rect><text fill="#edf3ff" font-size="16" x="420" y="111">Server</text></svg><figcaption>Simplified client–router–server model, relevant to my help desk experience and network security interests.</figcaption></figure><figure class="visual"><svg aria-label="Digital logic" role="img" viewBox="0 0 540 210" xmlns="http://www.w3.org/2000/svg"><rect fill="#0b1426" height="210" rx="12" width="540"></rect><g fill="none" stroke="#69c5ff" stroke-width="4"><path d="M73 74H208M73 132H208"></path><path d="M208 45H278A60 60 0 0 1 278 162H208Z"></path><path d="M338 103H461"></path></g><text fill="white" font-size="18" text-anchor="middle" x="258" y="110">AND</text><text fill="#edf3ff" font-size="16" x="32" y="83">A</text><text fill="#edf3ff" font-size="16" x="32" y="141">B</text><text fill="#edf3ff" font-size="16" x="473" y="111">Q</text></svg><figcaption>AND gate diagram showing a basic Boolean logic concept from digital design coursework.</figcaption></figure><figure class="visual"><svg aria-label="Arduino link" role="img" viewBox="0 0 540 210" xmlns="http://www.w3.org/2000/svg"><rect fill="#0b1426" height="210" rx="12" width="540"></rect><path d="M128 102H150M265 102H287M399 102H421" stroke="#77e2c8" stroke-width="4"></path><rect fill="#20344d" height="43" rx="9" stroke="#2a3952" width="105" x="12" y="82"></rect><text fill="#edf3ff" font-size="16" x="24" y="109">Python</text><rect fill="#20344d" height="43" rx="9" stroke="#2a3952" width="105" x="150" y="82"></rect><text fill="#edf3ff" font-size="16" x="162" y="109">Serial</text><rect fill="#20344d" height="43" rx="9" stroke="#2a3952" width="105" x="287" y="82"></rect><text fill="#edf3ff" font-size="16" x="299" y="109">Arduino</text><rect fill="#20344d" height="43" rx="9" stroke="#2a3952" width="105" x="421" y="82"></rect><text fill="#edf3ff" font-size="16" x="433" y="109">LED</text></svg><figcaption>Conceptual communication flow from Python through serial communication to Arduino hardware and an LED.</figcaption></figure><figure class="visual"><svg aria-label="Career roadmap" role="img" viewBox="0 0 540 210" xmlns="http://www.w3.org/2000/svg"><rect fill="#0b1426" height="210" rx="12" width="540"></rect><path d="M74 103H460" stroke="#77e2c8" stroke-width="5"></path><circle cx="74" cy="103" fill="#69c5ff" r="10"></circle><circle cx="200" cy="103" fill="#69c5ff" r="10"></circle><circle cx="332" cy="103" fill="#69c5ff" r="10"></circle><circle cx="460" cy="103" fill="#69c5ff" r="10"></circle><text fill="#edf3ff" font-size="16" x="28" y="76">Courses</text><text fill="#edf3ff" font-size="16" x="162" y="76">VIP</text><text fill="#edf3ff" font-size="16" x="291" y="76">Internship</text><text fill="#edf3ff" font-size="16" x="422" y="76">Career</text></svg><figcaption>My intended progression through coursework, VIP research, internships, and a career in cybersecurity.</figcaption></figure></div><div class="visual-grid" id="project-photos" style="margin-top:18px"><figure class="visual"><img alt="My personal computer build" loading="lazy" onerror="this.closest('figure').style.display='none'" src="computer-build.jpg" style="width:100%;height:auto;border-radius:9px"/><figcaption>My computer build (personal photograph).</figcaption></figure><figure class="visual"><img alt="My ECE Discovery Project" loading="lazy" onerror="this.closest('figure').style.display='none'" src="discovery-project.jpg" style="width:100%;height:auto;border-radius:9px"/><figcaption>ECE Discovery Project hardware (personal photograph).</figcaption></figure></div></div></section>
+
+<!-- ============ OUTSIDE THE LAB (new, personal) ============ -->
+<section class="content alt" id="life" aria-labelledby="life-title">
+  <div class="wrap">
+    <div class="section-title">
+      <h2 id="life-title">Outside the lab</h2>
+      <p><span class="todo">1–2 sentences in your own voice about who you are when you're not doing engineering, and what these things have taught you.</span></p>
+    </div>
+    <div class="life">
+      <div>
+        <figure class="polaroid tilt-l photo-slot" data-need="Add a rugby photo → images/life-1.jpg">
+          <img src="images/life-1.jpg" alt="Me playing rugby" onerror="this.parentElement.classList.add('missing')">
+          <figcaption>Rugby</figcaption>
+        </figure>
+        <p>I played varsity rugby in high school (2024–2026). <span class="todo">What rugby means to you or taught you, e.g. teamwork, toughness.</span></p>
+      </div>
+      <div>
+        <figure class="polaroid tilt-r photo-slot" data-need="Add a chess photo → images/life-2.jpg">
+          <img src="images/life-2.jpg" alt="Me playing chess" onerror="this.parentElement.classList.add('missing')">
+          <figcaption>Chess</figcaption>
+        </figure>
+        <p>I've played tournament chess for more than 12 years. <span class="todo">A favorite opening, a memorable game, or how chess connects to how you think about problems.</span></p>
+      </div>
+      <div>
+        <figure class="polaroid tilt-l photo-slot" data-need="Add a travel/writing/other photo → images/life-3.jpg">
+          <img src="images/life-3.jpg" alt="Travel photo" onerror="this.parentElement.classList.add('missing')">
+          <figcaption><span class="todo">Caption</span></figcaption>
+        </figure>
+        <p><span class="todo">Pick one: the Bavaria immersion program in Germany, the service trip to Montana, or winning the Bethesda Magazine short story contest. Say what it meant to you.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REFLECTIONS ============ -->
+<section class="content" id="reflections" aria-labelledby="reflections-title">
+  <div class="wrap">
+    <div class="section-title"><h2 id="reflections-title">Reflections</h2></div>
+    <div class="grid3">
+      <article class="card"><div class="tag">Engineering process</div><h3>Experience beyond grades</h3><p>One of the most important lessons I have learned is that grades are not the only measure of success in school. Grades can show how well I understand a subject in an academic setting, but real experience often teaches lessons that a test cannot. Working on technical problems, making mistakes, and communicating with other people are all essential parts of preparing for a career. This realization motivates me to look for internships, research opportunities, and projects while continuing to take my courses seriously.</p></article>
+      <article class="card"><div class="tag">Academic growth</div><h3>Connecting knowledge to practice</h3><p>Through both coursework and hands-on work, I have learned that understanding an idea is different from applying it. When a prototype or program fails, I need to isolate the issue, challenge my assumptions, and test one change at a time. The same method is valuable when troubleshooting technology in a help desk role. I want to continue strengthening that deliberate problem-solving process through computer engineering projects and professional experience.</p></article>
+      <article class="card"><div class="tag">My next steps</div><h3>Learning with purpose</h3><p>As I continue at Georgia Tech, I want to use my time intentionally. I plan to learn from faculty and peers, contribute to projects outside ordinary assignments, and keep a record of what worked and what I would do differently. This portfolio will help me reflect on progress over time and make more informed decisions about the skills and experiences to pursue.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESUME ============ -->
+<section class="content alt" id="resume" aria-labelledby="resume-title">
+  <div class="wrap prose">
+    <div class="section-title"><h2 id="resume-title">Résumé</h2></div>
+    <p>My résumé summarizes my education, experience, projects, certifications, and technical skills. I'm currently looking for a software or cybersecurity internship beginning May 2027.</p>
+    <a class="btn primary" href="resume.pdf" target="_blank" rel="noopener noreferrer">View / download résumé (PDF)</a>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="content" id="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <div class="contact-box">
+      <h2 id="contact-title">Let's connect.</h2>
+      <p>Interested in a project, collaboration, or conversation about engineering? <span class="todo" style="color:#5c4600">Optional: one friendly line, e.g. "I'm always happy to talk about cybersecurity, chess, or anything in between."</span></p>
+      <div class="contact-links">
+        <a href="https://www.linkedin.com/in/max-bakelar-92a217407/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="mailto:maxbakelar@gmail.com">maxbakelar@gmail.com</a>
+        <a href="https://github.com/maxbakelar" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+      <div class="signoff">— Max</div>
+    </div>
+  </div>
+</section>
+
 </main>
-<footer><div class="wrap"><span>© <span id="year">2026</span> Max Bakelar</span><span>Designed and built with HTML &amp; CSS · Hosted on GitHub Pages</span></div></footer>
-<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+
+<footer>
+  <div class="wrap"><span>© <span id="year">2026</span> Max Bakelar</span><span>Built with HTML &amp; CSS · Hosted on GitHub Pages</span></div>
+</footer>
+<script>
+if(/[?&]edit\b/.test(location.search))document.documentElement.classList.add('edit');
+document.getElementById('year').textContent=new Date().getFullYear();
+window.addEventListener('load',function(){if(document.documentElement.classList.contains('edit'))return;var items=document.querySelectorAll('.life>div'),shown=0;items.forEach(function(d){if(!d.querySelector('.photo-slot.missing'))shown++;});if(!shown){document.getElementById('life').style.display='none';document.getElementById('lifelink').style.display='none';}});
+</script>
 </body>
 </html>
