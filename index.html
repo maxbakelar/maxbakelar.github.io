@@ -93,8 +93,9 @@
   .roadmap h3{font-size:1.1rem;margin-bottom:4px}
   .roadmap p{color:var(--muted);font-size:.95rem}
 
-  .life{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:10px}
-  .life .polaroid img{aspect-ratio:1/1}
+  .life{display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:30px;margin-top:10px;align-items:start}
+  .life-notes{display:grid;gap:14px}.life-notes .card{padding:18px 20px}.life-notes h3{font-size:1.1rem;margin-bottom:4px}.life-notes p{margin:0;font-size:.95rem}
+  .life .polaroid img{aspect-ratio:4/5}
   .life .photo-slot.missing::before{aspect-ratio:1/1}
   .life p{font-size:.96rem;color:var(--muted);margin-top:16px}
 
@@ -150,9 +151,9 @@
       </div>
     </div>
     <!-- PHOTO OF YOU: upload a photo named max-portrait.jpg into the images folder -->
-    <figure class="polaroid tilt-r hero-photo photo-slot" data-need="Add a photo of yourself → images/max-portrait.jpg">
-      <img src="images/max-portrait.jpg" alt="Max Bakelar" onerror="this.parentElement.classList.add('missing')">
-      <figcaption><span class="todo">Caption, e.g. "first week at Georgia Tech"</span></figcaption>
+    <figure class="polaroid tilt-r hero-photo photo-slot" data-need="Add a photo of yourself → images/max-portrait.webp">
+      <img src="images/max-portrait.webp" alt="Max Bakelar" onerror="this.parentElement.classList.add('missing')">
+      <figcaption>Senior year, 2026</figcaption>
     </figure>
   </div>
 </section>
@@ -171,9 +172,9 @@
       <ul>
         <li><strong>Hometown</strong>North Bethesda, Maryland</li>
         <li><strong>Languages</strong>English, Azerbaijani, Russian, German, Spanish (and some Latin)</li>
-        <li><strong>Off the keyboard</strong>Rugby, chess (12+ years of tournaments), and writing</li>
+        <li><strong>Off the keyboard</strong>Fishing, hiking, mountain biking, chess, and writing</li>
         <li><strong>Currently exploring</strong>Hardware/software integration, cybersecurity, AI, embedded systems</li>
-        <li><strong>Fun fact</strong><span class="todo">Something only you would say, e.g. a favorite food, a weird hobby, a goal</span></li>
+        <li><strong>Fun fact</strong>I have a pet snake.</li>
       </ul>
     </aside>
   </div>
@@ -219,7 +220,7 @@
           <div class="tag">Personal project · Hardware</div>
           <h3>Building my first computer</h3>
           <p>Building my own computer first sparked my interest in how hardware components work together. Selecting and assembling parts gave me practical experience thinking about the relationships between a processor, memory, storage, power delivery, and other components. It also encouraged me to move beyond using technology toward understanding and creating it.</p>
-          <p><span class="todo">Add one real memory from the build: what went wrong, what you were most nervous about, or the moment it first powered on.</span></p>
+          <p>I was nervous the whole time I was putting it together. I had saved up for a long time to buy the parts, and if I broke one, I didn't have the money to replace it.</p>
           <div class="pills"><span class="pill">PC hardware</span><span class="pill">Systems</span><span class="pill">Troubleshooting</span></div>
         </div>
       </article>
@@ -257,29 +258,25 @@
   <div class="wrap">
     <div class="section-title">
       <h2 id="life-title">Outside the lab</h2>
-      <p><span class="todo">1–2 sentences in your own voice about who you are when you're not doing engineering, and what these things have taught you.</span></p>
+      <p>When I'm not working on engineering, I'm usually outside. I love mountain biking, hiking, hunting, and fishing.</p>
     </div>
     <div class="life">
       <div>
-        <figure class="polaroid tilt-l photo-slot" data-need="Add a rugby photo → images/life-1.jpg">
-          <img src="images/life-1.jpg" alt="Me playing rugby" onerror="this.parentElement.classList.add('missing')">
-          <figcaption>Rugby</figcaption>
+        <figure class="polaroid tilt-l">
+          <img src="images/life-outdoors.webp" alt="Fishing rods set up in the sand next to a beach campfire at sunset" loading="lazy">
+          <figcaption>Surf fishing at sunset</figcaption>
         </figure>
-        <p>I played varsity rugby in high school (2024–2026). <span class="todo">What rugby means to you or taught you, e.g. teamwork, toughness.</span></p>
       </div>
       <div>
-        <figure class="polaroid tilt-r photo-slot" data-need="Add a chess photo → images/life-2.jpg">
-          <img src="images/life-2.jpg" alt="Me playing chess" onerror="this.parentElement.classList.add('missing')">
-          <figcaption>Chess</figcaption>
+        <figure class="polaroid tilt-r">
+          <img src="images/life-snake.webp" alt="My orange pet snake wrapped around my hand" loading="lazy">
+          <figcaption>My pet snake</figcaption>
         </figure>
-        <p>I've played tournament chess for more than 12 years. <span class="todo">A favorite opening, a memorable game, or how chess connects to how you think about problems.</span></p>
       </div>
-      <div>
-        <figure class="polaroid tilt-l photo-slot" data-need="Add a travel/writing/other photo → images/life-3.jpg">
-          <img src="images/life-3.jpg" alt="Travel photo" onerror="this.parentElement.classList.add('missing')">
-          <figcaption><span class="todo">Caption</span></figcaption>
-        </figure>
-        <p><span class="todo">Pick one: the Bavaria immersion program in Germany, the service trip to Montana, or winning the Bethesda Magazine short story contest. Say what it meant to you.</span></p>
+      <div class="life-notes">
+        <div class="card"><h3>Chess</h3><p>I've played chess since I was little. I've competed in tournaments, taken lessons from my grandfather and from tutors, and still play just for fun.</p></div>
+        <div class="card"><h3>Rugby</h3><p>In high school I played rugby at a very competitive level, and our team traveled to places like France and Italy for games.</p></div>
+        <div class="card"><h3>Writing</h3><p>I also enjoy creative writing. In 2025, that work paid off when I won a short story contest run by a local magazine.</p></div>
       </div>
     </div>
   </div>
@@ -311,7 +308,7 @@
   <div class="wrap">
     <div class="contact-box">
       <h2 id="contact-title">Let's connect.</h2>
-      <p>Interested in a project, collaboration, or conversation about engineering? <span class="todo" style="color:#5c4600">Optional: one friendly line, e.g. "I'm always happy to talk about cybersecurity, chess, or anything in between."</span></p>
+      <p>Interested in a project, collaboration, or conversation about engineering?</p>
       <div class="contact-links">
         <a href="https://www.linkedin.com/in/max-bakelar-92a217407/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a href="mailto:maxbakelar@gmail.com">maxbakelar@gmail.com</a>
