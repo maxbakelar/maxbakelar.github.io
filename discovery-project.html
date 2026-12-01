@@ -3,147 +3,151 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Discovery Project | Max Bakelar</title>
+<title>Discovery Project: AI Quiz Machine | Max Bakelar</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Caveat:wght@500&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#f6f3ec;--paper:#fffdf8;--ink:#1b1f24;--muted:#5a6068;--line:#e3ddcf;--navy:#003057;--gold-soft:#efe8d2}
+  :root{--bg:#f6f3ec;--paper:#fffdf8;--ink:#1b1f24;--muted:#5a6068;--line:#e3ddcf;--navy:#003057;--gold:#b3a369;--gold-soft:#efe8d2}
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
   a{color:var(--navy);text-underline-offset:3px}
-  img{max-width:100%;display:block}
+  img,video{max-width:100%;display:block}
   h1,h2,h3{font-family:Fraunces,Georgia,serif;color:var(--navy);line-height:1.2;margin:0 0 .5em}
-  h3{font-size:1.1rem;margin-top:1.2em}
+  h3{font-size:1.1rem;margin-top:1.3em}
   p{margin:0 0 1em}
-  .topbar{border-bottom:1px solid var(--line);background:rgba(246,243,236,.92)}
-  .nav{width:min(calc(100% - 40px),900px);margin:auto;display:flex;justify-content:space-between;align-items:center;min-height:64px}
+  .topbar{border-bottom:1px solid var(--line);background:rgba(246,243,236,.92);position:sticky;top:0;z-index:5;backdrop-filter:blur(8px)}
+  .nav{width:min(calc(100% - 40px),920px);margin:auto;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap}
   .brand{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:1.2rem;text-decoration:none}
   .nav a{text-decoration:none;font-weight:600}
-  header.intro{width:min(calc(100% - 40px),900px);margin:auto;padding:60px 0 30px}
+  .jump{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.9rem}
+  .jump a{color:var(--muted)}
+  header.intro{width:min(calc(100% - 40px),920px);margin:auto;padding:56px 0 24px}
   .label{font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7a6a35}
   header.intro h1{font-size:clamp(2.2rem,5vw,3.4rem);margin:10px 0 14px}
-  header.intro p{color:var(--muted);font-size:1.15rem;max-width:640px}
+  header.intro p{color:var(--muted);font-size:1.15rem;max-width:680px}
   .pill{display:inline-block;font-size:.82rem;background:var(--gold-soft);color:#5a4c1e;border-radius:999px;padding:4px 11px;margin:4px 6px 0 0}
-  main{width:min(calc(100% - 40px),900px);margin:auto;padding-bottom:40px}
-  .hero-img{margin:10px 0 30px;background:#fff;padding:12px 12px 8px;box-shadow:0 10px 30px rgba(27,31,36,.14);border-radius:3px}
-  .hero-img img{width:100%;max-height:560px;object-fit:cover;object-position:center 60%}
-  .hero-img figcaption{font-family:Caveat,cursive;font-size:1.35rem;text-align:center;color:#3a3f45;padding-top:6px}
-  section{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:28px;margin:22px 0}
+  main{width:min(calc(100% - 40px),920px);margin:auto;padding-bottom:40px}
+  section{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:30px;margin:22px 0;scroll-margin-top:80px}
   section p,section li{color:#3c4148}
-  .two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-  .todo{background:#fff3b0;border-bottom:2px solid #e0b500;padding:1px 4px;color:#5c4600;font-style:italic}
-  .slot{border:2px dashed #c9a227;background:#fff8dc;color:#6b5200;border-radius:8px;padding:34px 20px;text-align:center;font-weight:600;margin-top:16px}
-  .media{margin-top:16px}
-  .media.missing img,.media.missing video{display:none}
-  .media.missing::before{content:attr(data-need);display:block;border:2px dashed #c9a227;background:#fff8dc;color:#6b5200;border-radius:8px;padding:34px 20px;text-align:center;font-weight:600}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+  .polaroid{background:#fff;padding:10px 10px 6px;box-shadow:0 8px 24px rgba(27,31,36,.13);border-radius:3px;margin:0}
+  .polaroid img,.polaroid video{width:100%;border-radius:2px;background:#ddd}
+  .polaroid figcaption{font-family:Caveat,cursive;font-size:1.3rem;text-align:center;color:#3a3f45;padding-top:4px;line-height:1.25}
+  .tilt-l{transform:rotate(-1.2deg)}.tilt-r{transform:rotate(1.2deg)}
+  .timeline{list-style:none;padding:0;margin:0;border-left:3px solid var(--gold)}
+  .timeline li{position:relative;padding:0 0 18px 22px}
+  .timeline li:last-child{padding-bottom:0}
+  .timeline li::before{content:"";position:absolute;left:-8px;top:8px;width:13px;height:13px;border-radius:50%;background:var(--navy)}
+  .timeline strong{color:var(--navy)}
+  .skills{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0;list-style:none;margin:0}
+  .skills li{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:.96rem}
+  .skills b{display:block;color:var(--navy)}
+  .video-wrap{max-width:360px;margin:0 auto}
+  .video-wrap.missing{display:none}
+  html.edit .video-wrap.missing{display:block}
+  html.edit .video-wrap.missing::before{content:"Upload the demo video → images/discovery-demo.mp4";display:block;border:2px dashed #c9a227;background:#fff8dc;color:#6b5200;border-radius:8px;padding:30px 16px;text-align:center;font-weight:600}
+  html.edit .video-wrap.missing figure{display:none}
+  .img-slot.missing{display:none}
   .btn{display:inline-block;padding:11px 20px;border-radius:8px;font-weight:700;text-decoration:none;background:var(--navy);color:#fff}
   footer{text-align:center;color:var(--muted);padding:30px 20px 40px;font-size:.9rem}
-  /* Placeholders hidden from visitors; add ?edit to the URL to see them */
-  html:not(.edit) .todo,html:not(.edit) .media.missing,html:not(.edit) .slot{display:none}
-  @media(max-width:700px){.two{grid-template-columns:1fr}section{padding:22px}}
+  @media(max-width:720px){.two,.skills{grid-template-columns:1fr}section{padding:22px}.jump{display:none}}
 </style>
 </head>
 <body>
 
 <div class="topbar"><nav class="nav" aria-label="Main navigation">
   <a class="brand" href="index.html">Max Bakelar</a>
-  <a href="index.html#projects">← Back to portfolio</a>
+  <div class="jump"><a href="#idea">Idea</a><a href="#process">Process</a><a href="#outcome">Outcome</a><a href="#lessons">Successes &amp; Failures</a><a href="#skills">Skills</a><a href="#thoughts">Final Thoughts</a></div>
+  <a href="index.html#projects">← Portfolio</a>
 </nav></div>
 
 <header class="intro">
   <div class="label">Georgia Tech · ECE 1100 Discovery Project</div>
-  <h1>AI-Integrated Arduino System</h1>
-  <p>Exploring the connection between hardware, software, and artificial intelligence.</p>
-  <span class="pill">Arduino</span><span class="pill">Python</span><span class="pill">AI integration</span>
+  <h1>AI Quiz Machine</h1>
+  <p>A study tool that turns any topic into a three-question quiz. An AI writes the questions, I answer with physical buttons on a breadboard, and an LED tells me if I got it right.</p>
+  <span class="pill">Arduino</span><span class="pill">C / C++</span><span class="pill">Python</span><span class="pill">Meta Muse API</span><span class="pill">Serial communication</span>
 </header>
 
 <main>
 
-<figure class="hero-img">
-  <img src="images/arduino-project.jpg" alt="My Elegoo Arduino Uno connected to a breadboard with LEDs and jumper wires, set up on my dorm desk">
-  <figcaption>The prototype on my dorm desk, mid-build</figcaption>
-</figure>
-
-<section>
-  <h2>Project overview</h2>
-  <p>My ECE 1100 Discovery Project explores how artificial intelligence can interact with physical electronic components through a combination of Arduino hardware and Python software.</p>
-  <p>The project's objective is to develop a system that connects software-based AI functionality with a physical device, demonstrating hardware-software integration.</p>
-  <p><span class="todo">Why did you pick this project? One or two sentences on what made you curious about it.</span></p>
+<section id="overview">
+  <h2>Overview</h2>
+  <p>For my ECE 1100 Discovery Project, I built a quiz machine that connects an AI model to real hardware. I type in a topic, and a Python program uses the Meta Muse API to generate multiple-choice questions about it. Each question has three choices, A, B, and C, and I answer by pressing one of three buttons wired to an Arduino on a breadboard. The program gives me a little feedback on my answer and then moves on to the next question. After three questions, it shows my final score out of three and ends.</p>
+  <p>The LED on the breadboard reacts to every answer. If I'm right, it lights up and stays on for a second. If I'm wrong, it blinks three times quickly.</p>
 </section>
 
-<section>
-  <h2>Hardware &amp; software</h2>
+<section id="idea">
+  <h2>The Idea</h2>
+  <p>My first pitch was completely different. I planned to build a small RFID security lock with an Arduino: you scan an RFID card, and the system decides whether that card is allowed in.</p>
+  <p>That changed on my way to class one day. I was listening to a podcast, and the hosts were talking about a new tool called Meta Muse and all the things people were using it for. What caught my attention was that it meant putting AI onto a piece of hardware. I thought that was really cool, so I started researching and switched my project.</p>
+  <p>The quiz idea came soon after. I wanted to build something practical that I would actually use day to day, and one of the tutorials I watched had made something similar. A quiz machine I could point at any subject felt like the right mix of useful and challenging.</p>
+</section>
+
+<section id="process">
+  <h2>The Process</h2>
   <div class="two">
-    <div>
-      <h3>Hardware</h3>
-      <ul>
-        <li>Arduino Uno–compatible microcontroller (Elegoo)</li>
-        <li>Breadboard and jumper wires</li>
-        <li>LEDs and supporting circuit components</li>
-        <li>USB connection to computer</li>
-      </ul>
-    </div>
-    <div>
-      <h3>Software</h3>
-      <ul>
-        <li>Python for computer-side programming</li>
-        <li>Arduino IDE for microcontroller programming</li>
-        <li>AI API integration</li>
-        <li>Serial communication between devices</li>
-      </ul>
-    </div>
+    <ol class="timeline">
+      <li><strong>Weeks 1–2: Research.</strong> I read everything I could find about Meta API keys and how to use them, and watched tutorials on connecting AI services to Arduino projects.</li>
+      <li><strong>The build.</strong> Once I knew what parts I needed, I built the whole breadboard and Arduino setup in one sitting: three pushbuttons for A, B, and C, one LED with a resistor, and the jumper wires connecting everything to the Arduino.</li>
+      <li><strong>The next four weeks: Code.</strong> I spent the rest of the time writing and debugging the Arduino code and getting the Meta API working in Python, then connecting the two over serial communication.</li>
+      <li><strong>Showcase.</strong> The finished system ran a full quiz: AI-generated questions, button answers, feedback, LED signals, and a final score.</li>
+    </ol>
+    <figure class="polaroid tilt-r">
+      <img src="images/arduino-project.jpg" alt="Early version of my Arduino and breadboard circuit on my dorm desk" loading="lazy">
+      <figcaption>An early version of the circuit on my desk</figcaption>
+    </figure>
   </div>
 </section>
 
-<section>
-  <h2>Engineering design process</h2>
-  <h3>Step 1: Circuit construction</h3>
-  <p>I began by assembling and testing a breadboard-based circuit connected to an Arduino microcontroller.</p>
-  <h3>Step 2: Microcontroller programming</h3>
-  <p>I used the Arduino IDE to write and test programs controlling electronic components.</p>
-  <h3>Step 3: Python communication</h3>
-  <p>I configured a Python development environment and worked on establishing communication between the computer and Arduino.</p>
-  <h3>Step 4: AI integration</h3>
-  <p>I explored connecting an AI API to the Python program so that AI-generated outputs could potentially influence the device's behavior.</p>
-  <figure class="media" data-need="Optional: add a photo of your circuit sketch or notes → images/arduino-notes.jpg">
-    <img src="images/arduino-notes.jpg" alt="My hand-drawn circuit sketch and notes" onerror="this.parentElement.classList.add('missing')">
-  </figure>
+<section id="outcome">
+  <h2>The Outcome</h2>
+  <p>The final system works the way I designed it. Python handles the AI side: it takes my topic, requests three questions from the Meta Muse API, and prints each question and its choices in the terminal. The Arduino handles the physical side: it reads which button I press and sends my answer back to Python over the USB serial connection. The program checks the answer and shows feedback, and the LED either stays lit (correct) or blinks three times (wrong).</p>
+  <div class="video-wrap" id="demo">
+    <figure class="polaroid">
+      <video controls playsinline preload="metadata">
+        <source src="images/discovery-demo.mp4" type="video/mp4" onerror="document.getElementById('demo').classList.add('missing')">
+      </video>
+      <figcaption>Demo: answering quiz questions with the buttons</figcaption>
+    </figure>
+  </div>
+  <div class="two" style="margin-top:26px">
+    <figure class="polaroid tilt-l img-slot">
+      <img src="images/discovery-final-build.webp" alt="Final build: Arduino Uno connected to a breadboard with three answer buttons and one LED" loading="lazy" onerror="this.parentElement.classList.add('missing')">
+      <figcaption>Final build: three answer buttons and one LED</figcaption>
+    </figure>
+    <figure class="polaroid tilt-r img-slot">
+      <img src="images/discovery-quiz-screen.webp" alt="Laptop terminal showing an AI-generated quiz question, my answer, and the feedback" loading="lazy" onerror="this.parentElement.classList.add('missing')">
+      <figcaption>The quiz running in the terminal</figcaption>
+    </figure>
+  </div>
 </section>
 
-<section>
-  <h2>Challenges &amp; problem-solving</h2>
-  <p>Integrating hardware and software requires troubleshooting across multiple systems. During development, I encountered issues involving circuit connections, component behavior, and communication configuration.</p>
-  <p>I approached these challenges by testing individual components before combining them into a more complex system.</p>
-  <p><span class="todo">Describe one specific bug: what broke, how you figured it out, and what fixed it. Specific stories are what make this feel like your work.</span></p>
+<section id="lessons">
+  <h2>Successes &amp; Failures</h2>
+  <h3>The API</h3>
+  <p>The API was the most challenging part of the project. At first I was trying to set up the wrong one, and only realized later that I had bought the wrong product. Fixing that meant going back to the documentation and starting that part over.</p>
+  <h3>The code</h3>
+  <p>Most of my problems came from the code. I hadn't programmed in C in a while, so I had to relearn a lot of the language. Almost nothing I changed worked on the first try, which taught me to make one change at a time and test it before moving on.</p>
+  <h3>What I'm most proud of</h3>
+  <p>Getting the LED to respond to my answers took me a long time: holding it on for a correct answer and blinking it three times for a wrong one. When that finally worked, it was the moment the whole project came together, because the AI's decision was showing up as something physical on the breadboard.</p>
 </section>
 
-<section>
-  <h2>Demonstration &amp; results</h2>
-  <p>The final demonstration and results will be added after the Discovery Project Showcase.</p>
-  <p><span class="todo">After the showcase: replace the line above. Describe what the final system does and how testing went.</span></p>
-  <figure class="media" data-need="Add a photo of the finished system → images/arduino-final.jpg">
-    <img src="images/arduino-final.jpg" alt="The finished AI-integrated Arduino system" onerror="this.parentElement.classList.add('missing')">
-  </figure>
-  <!-- DEMO VIDEO: upload to YouTube (unlisted is fine) and replace this slot with the embed code -->
-  <div class="slot">Final demonstration video goes here (paste a YouTube embed in place of this box)</div>
-</section>
-
-<section>
-  <h2>Reflection</h2>
-  <p>This project has helped me explore the relationship between electrical engineering, computer programming, and artificial intelligence.</p>
-  <p>One important lesson has been the value of testing systems incrementally. By confirming that individual components work before connecting them together, I can more effectively isolate errors and understand how the overall system operates.</p>
-  <p>As I continue developing my engineering skills, I hope to apply these techniques to increasingly sophisticated systems.</p>
-</section>
-
-<section>
-  <h2>Future improvements</h2>
-  <ul>
-    <li>Expand the system's interactive capabilities</li>
-    <li>Improve software reliability and error handling</li>
-    <li>Explore additional sensors and output devices</li>
-    <li>Refine the AI-to-hardware communication workflow</li>
+<section id="skills">
+  <h2>ECE Skills Gained</h2>
+  <ul class="skills">
+    <li><b>Circuit building</b>Wiring LEDs, resistors, and pushbuttons on a breadboard and connecting them to the Arduino's pins.</li>
+    <li><b>Embedded programming in C/C++</b>Writing Arduino code to read button inputs and control the LED.</li>
+    <li><b>Serial communication</b>Sending data back and forth between Python on my laptop and the Arduino over USB.</li>
+    <li><b>API integration</b>Calling an AI API from Python and parsing its responses into questions and answer choices.</li>
+    <li><b>Hardware and software debugging</b>Figuring out whether a problem was in the wiring, the Arduino code, or the Python code, and fixing it step by step.</li>
   </ul>
+</section>
+
+<section id="thoughts">
+  <h2>Final Thoughts</h2>
+  <p>This project made me even more interested in cybersecurity. Seeing how much a system changed once I added AI showed me how much potential AI has in cybersecurity, which is the area I want to work in.</p>
+  <p>I'm happy with where the project ended up. The only thing I would add is a fourth button for a "D" option. More than anything, I enjoyed throwing myself into an area where I had no experience and figuring it out as I went. I learned more from this project than I expected to.</p>
   <p style="margin-top:20px"><a class="btn" href="index.html">Back to my portfolio</a></p>
 </section>
 
